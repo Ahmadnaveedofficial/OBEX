@@ -1,0 +1,6 @@
+{
+  "Glioma": 0,
+  "Meningioma": 1,
+  "Pituitary Tumor": 2,
+  "No Tumor": 3
+}

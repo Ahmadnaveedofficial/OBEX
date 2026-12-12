@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+data/raw/**
+data/processed/**
+!data/raw/README.md
+!data/processed/README.md
+model_artifacts/models/*
+!model_artifacts/models/README.md
+!model_artifacts/models/selected_model.keras
+experiments/*.csv
+experiments/*.json
+*.log

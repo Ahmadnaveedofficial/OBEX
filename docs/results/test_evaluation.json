@@ -1,0 +1,69 @@
+{
+  "accuracy": 0.8760035682426405,
+  "classification_report": {
+    "Glioma": {
+      "precision": 0.8951841359773371,
+      "recall": 0.9054441260744985,
+      "f1-score": 0.9002849002849003,
+      "support": 349.0
+    },
+    "Meningioma": {
+      "precision": 0.851063829787234,
+      "recall": 0.6530612244897959,
+      "f1-score": 0.7390300230946882,
+      "support": 245.0
+    },
+    "Pituitary Tumor": {
+      "precision": 0.8024316109422492,
+      "recall": 0.9887640449438202,
+      "f1-score": 0.8859060402684564,
+      "support": 267.0
+    },
+    "No Tumor": {
+      "precision": 0.9641434262948207,
+      "recall": 0.9307692307692308,
+      "f1-score": 0.9471624266144814,
+      "support": 260.0
+    },
+    "accuracy": 0.8760035682426405,
+    "macro avg": {
+      "precision": 0.8782057507504103,
+      "recall": 0.8695096565693363,
+      "f1-score": 0.8680958475656315,
+      "support": 1121.0
+    },
+    "weighted avg": {
+      "precision": 0.87944374015361,
+      "recall": 0.8760035682426405,
+      "f1-score": 0.8724896784380659,
+      "support": 1121.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      316,
+      17,
+      13,
+      3
+    ],
+    [
+      32,
+      160,
+      47,
+      6
+    ],
+    [
+      1,
+      2,
+      264,
+      0
+    ],
+    [
+      4,
+      9,
+      5,
+      242
+    ]
+  ],
+  "note": "Metrics are model outputs on this dataset, not clinical performance."
+}

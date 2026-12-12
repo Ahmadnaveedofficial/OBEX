@@ -1,0 +1,20 @@
+{
+  "model": "efficientnet",
+  "class_names": [
+    "Glioma",
+    "Meningioma",
+    "Pituitary Tumor",
+    "No Tumor"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "input_scale": "0..255",
+  "seed": 42,
+  "split_csv": "/kaggle/working/splits.csv",
+  "tensorflow": "2.21.0",
+  "weights": "imagenet",
+  "status": "trained",
+  "model_path": "model_artifacts/models/selected_model.keras"
+}

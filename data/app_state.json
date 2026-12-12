@@ -1,0 +1,142 @@
+{
+  "history": [
+    {
+      "record_id": "07ec312a5e484dbc88f02c8b77e6613e",
+      "File": "glioma_tumor_client_2_10.jpg",
+      "Prediction": "Glioma",
+      "Top score": "79.75%",
+      "Time": "2026-12-12 21:50:12",
+      "filename": "glioma_tumor_client_2_10.jpg",
+      "score": 0.797450602054596,
+      "index": 0,
+      "runner_up": "Meningioma",
+      "margin": 0.6725726574659348,
+      "scores": [
+        0.797450602054596,
+        0.1248779445886612,
+        0.0775872990489006,
+        8.410804002778605e-05
+      ],
+      "image_path": "data/app_history_images/20261212_215012_392885_original.png",
+      "overlay_path": "data/app_history_images/20261212_215013_967848_cam3.png"
+    },
+    {
+      "record_id": "99dc6c3378224cfcb5b8766a84aec213",
+      "File": "cassie-pituitary.jpg",
+      "Prediction": "Pituitary Tumor",
+      "Top score": "66.24%",
+      "Time": "2026-12-12 21:48:54",
+      "filename": "cassie-pituitary.jpg",
+      "score": 0.6624422073364258,
+      "index": 2,
+      "runner_up": "No Tumor",
+      "margin": 0.327337384223938,
+      "scores": [
+        2.0152157958364114e-05,
+        0.002432788023725152,
+        0.6624422073364258,
+        0.3351048231124878
+      ],
+      "image_path": "data/app_history_images/20261212_214854_991486_original.png",
+      "overlay_path": "data/app_history_images/20261212_214856_770269_cam3.png"
+    },
+    {
+      "record_id": "ea1dc5c8ae5747e5bed6d7900d952122",
+      "File": "meningioma_tumor_client_1_8.jpg",
+      "Prediction": "Meningioma",
+      "Top score": "76.57%",
+      "Time": "2026-12-12 21:13:28",
+      "filename": "meningioma_tumor_client_1_8.jpg",
+      "score": 0.765680730342865,
+      "index": 1,
+      "runner_up": "No Tumor",
+      "margin": 0.6316148340702057,
+      "scores": [
+        0.05274440720677376,
+        0.765680730342865,
+        0.04750896245241165,
+        0.1340658962726593
+      ],
+      "image_path": "data/app_history_images/20261212_211328_911301_original.png",
+      "overlay_path": "data/app_history_images/20261212_213408_546762_cam3.png"
+    },
+    {
+      "record_id": "39f55b947bce42118499fe1f3a6cceaa",
+      "File": "meningioma_tumor_client_1_1.png",
+      "Prediction": "Meningioma",
+      "Top score": "94.95%",
+      "Time": "2026-12-12 19:31:28",
+      "filename": "meningioma_tumor_client_1_1.png",
+      "score": 0.9495259523391724,
+      "index": 1,
+      "runner_up": "Glioma",
+      "margin": 0.9039492532610893,
+      "scores": [
+        0.04557669907808304,
+        0.9495259523391724,
+        0.0048296633176505566,
+        6.766865408280864e-05
+      ],
+      "image_path": "data/app_history_images/20261212_193128_884688_original.png",
+      "overlay_path": "data/app_history_images/20261212_193130_219104_gradcam.png"
+    },
+    {
+      "record_id": "ba3ea98ba75843988d5c24260f4d1404",
+      "File": "cassie-pituitary.jpg",
+      "Prediction": "Pituitary Tumor",
+      "Top score": "66.24%",
+      "Time": "2026-12-12 19:28:11",
+      "filename": "cassie-pituitary.jpg",
+      "score": 0.6624422073364258,
+      "index": 2,
+      "runner_up": "No Tumor",
+      "margin": 0.327337384223938,
+      "scores": [
+        2.0152157958364114e-05,
+        0.002432788023725152,
+        0.6624422073364258,
+        0.3351048231124878
+      ],
+      "image_path": "data/app_history_images/20261212_192811_037039_original.png",
+      "overlay_path": "data/app_history_images/20261212_230401_542920_cam3.png"
+    },
+    {
+      "record_id": "901310c7566145709f9c2ef2ece9851f",
+      "File": "article_river_55990a00534011ef9e8ce935d5235520-before.png",
+      "Prediction": "Pituitary Tumor",
+      "Top score": "73.54%",
+      "Time": "2026-12-12 19:27:44",
+      "filename": "article_river_55990a00534011ef9e8ce935d5235520-before.png",
+      "score": 0.7353944778442383,
+      "index": 2,
+      "runner_up": "Meningioma",
+      "margin": 0.6051685065031052,
+      "scores": [
+        0.009324572049081326,
+        0.13022597134113312,
+        0.7353944778442383,
+        0.1250549703836441
+      ],
+      "image_path": "data/app_history_images/20261212_192744_147141_original.png",
+      "overlay_path": "data/app_history_images/20261212_192745_642211_gradcam.png"
+    }
+  ],
+  "last_result": {
+    "record_id": "07ec312a5e484dbc88f02c8b77e6613e",
+    "filename": "glioma_tumor_client_2_10.jpg",
+    "prediction": "Glioma",
+    "score": 0.797450602054596,
+    "index": 0,
+    "runner_up": "Meningioma",
+    "margin": 0.6725726574659348,
+    "scores": [
+      0.797450602054596,
+      0.1248779445886612,
+      0.0775872990489006,
+      8.410804002778605e-05
+    ],
+    "time": "2026-12-12 21:50:12",
+    "image_path": "data/app_history_images/20261212_215012_392885_original.png",
+    "overlay_path": "data/app_history_images/20261212_215013_967848_cam3.png"
+  }
+}
