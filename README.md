@@ -151,12 +151,10 @@ OBEX/
 │   ├── explainability/            # Grad-CAM utilities
 │   └── utils/                     # Shared class/image configuration
 ├── streamlit_app/
-│   ├── app.py                     # Main dashboard
-│   ├── components/
-│   └── assets/
+│   ├── app.py                     # Entry point: page setup and routing
+│   └── components/                # Pages, charts, styles, storage and model code
 ├── kaggle_notebooks/              # Executed combined Kaggle notebook (training and evaluation)
 ├── tests/                         # Data workflow and history unit tests
-├── experiments/                   # Generated experiment outputs
 └── docs/                          # Architecture, reports, guide, viva and slides outline
 ```
 

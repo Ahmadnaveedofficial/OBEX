@@ -1,4 +1,5 @@
 """Invalid-file and saved-history checks. Needs only Pillow (no TensorFlow/Streamlit)."""
+
 import ast
 import json
 import re
@@ -12,22 +13,31 @@ from PIL import Image
 
 from src.data.audit import audit_dataset
 
-APP = Path(__file__).resolve().parents[1] / "streamlit_app" / "app.py"
+APP = Path(__file__).resolve().parents[1] / "streamlit_app" / "components" / "storage.py"
 NAMES = {"load_app_state", "save_app_state", "save_history_image", "load_history_image"}
 
 
+# Load only the storage functions, without Streamlit
 def load_history_functions(root):
-    """Run only the history functions from app.py, pointed at a temporary folder."""
+    """Run only the history functions from storage.py, pointed at a temporary folder."""
     tree = ast.parse(APP.read_text(encoding="utf-8"))
     tree.body = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in NAMES]
-    env = {"json": json, "re": re, "Image": Image, "Path": Path, "st": MagicMock(),
-           "ROOT": root, "STATE_PATH": root / "data" / "app_state.json",
-           "HISTORY_IMAGES_DIR": root / "data" / "app_history_images",
-           "MAX_HISTORY_RECORDS": 100}
+    env = {
+        "json": json,
+        "re": re,
+        "Image": Image,
+        "Path": Path,
+        "st": MagicMock(),
+        "ROOT": root,
+        "STATE_PATH": root / "data" / "app_state.json",
+        "HISTORY_IMAGES_DIR": root / "data" / "app_history_images",
+        "MAX_HISTORY_RECORDS": 100,
+    }
     exec(compile(tree, str(APP), "exec"), env)
     return SimpleNamespace(**{k: env[k] for k in NAMES | {"st", "STATE_PATH"}})
 
 
+# Saving and loading history
 class HistoryTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -60,6 +70,7 @@ class HistoryTests(unittest.TestCase):
                 self.assertIsNone(self.app.load_history_image(path))
 
 
+# Broken files should be skipped
 class InvalidFileTests(unittest.TestCase):
     def test_audit_excludes_corrupt_and_ignores_unsupported_files(self):
         with tempfile.TemporaryDirectory() as tmp:

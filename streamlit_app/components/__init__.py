@@ -1,1 +1,1 @@
-"""UI components can be split out here as the dashboard grows."""
+"""UI components of the OBEX dashboard."""

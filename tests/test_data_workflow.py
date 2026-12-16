@@ -1,7 +1,8 @@
 """Small deterministic checks for audit and duplicate-safe split logic."""
+
+import importlib.util
 import tempfile
 import unittest
-import importlib.util
 from pathlib import Path
 
 from PIL import Image
@@ -14,6 +15,7 @@ else:
     make_splits = None
 
 
+# Checks for the audit and the split
 class DataWorkflowTests(unittest.TestCase):
     def test_audit_counts_and_duplicate_detection(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -23,7 +25,9 @@ class DataWorkflowTests(unittest.TestCase):
                 (root / folder).mkdir()
                 Image.new("RGB", (12, 10), (index * 40, 20, 30)).save(root / folder / "one.png")
             # Same image bytes copied under a second filename.
-            (root / folders[0] / "copy.png").write_bytes((root / folders[0] / "one.png").read_bytes())
+            (root / folders[0] / "copy.png").write_bytes(
+                (root / folders[0] / "one.png").read_bytes()
+            )
             result = audit_dataset(root)
             self.assertEqual(result["readable_images"], 5)
             self.assertEqual(result["unique_images_by_sha256"], 4)

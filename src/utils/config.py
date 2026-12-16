@@ -1,8 +1,8 @@
 """Shared project settings; class indices remain stable across training and UI."""
-from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+# The order matters, it must match the model output
 CLASS_NAMES = ["Glioma", "Meningioma", "Pituitary Tumor", "No Tumor"]
+# Dataset folder names mapped to class names
 FOLDER_TO_CLASS = {
     "glioma_tumor": "Glioma",
     "meningioma_tumor": "Meningioma",
@@ -15,9 +15,8 @@ FOLDER_TO_CLASS = {
     "no tumor": "No Tumor",
 }
 CLASS_TO_INDEX = {name: index for index, name in enumerate(CLASS_NAMES)}
+# Input size and seed used in training
 IMAGE_SIZE = (224, 224)
 SEED = 42
-BATCH_SIZE = 32
-EPOCHS = 30
-AUTOTUNE = "AUTOTUNE"
+# Image types we accept
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}

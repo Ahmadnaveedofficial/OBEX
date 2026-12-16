@@ -1,9 +1,11 @@
 """Grad-CAM for a selected convolutional layer in a Keras classifier."""
+
 import numpy as np
 import tensorflow as tf
 from PIL import Image
 
 
+# Grad-CAM needs the last feature map layer
 def find_last_conv_layer(model):
     # Find the last feature-map layer
     for layer in reversed(model.layers):
@@ -12,6 +14,7 @@ def find_last_conv_layer(model):
     raise ValueError("No convolution layer found; pass layer_name explicitly.")
 
 
+# Find which areas pushed the score up
 def make_gradcam(model, image_tensor, class_index=None, layer_name=None):
     if layer_name is None:
         layer_name = find_last_conv_layer(model)
@@ -35,9 +38,13 @@ def make_gradcam(model, image_tensor, class_index=None, layer_name=None):
     return heatmap.numpy()
 
 
+# Color the heatmap and blend it with the scan
 def overlay_heatmap(image: Image.Image, heatmap, alpha=0.4):
     import matplotlib
+
     rgb = image.convert("RGB")
     hm = Image.fromarray(np.uint8(255 * heatmap)).resize(rgb.size)
-    color = Image.fromarray(np.uint8(matplotlib.colormaps["jet"](np.asarray(hm) / 255.0)[..., :3] * 255))
+    color = Image.fromarray(
+        np.uint8(matplotlib.colormaps["jet"](np.asarray(hm) / 255.0)[..., :3] * 255)
+    )
     return Image.blend(rgb, color, alpha)
